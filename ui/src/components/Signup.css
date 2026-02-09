@@ -1,0 +1,265 @@
+/* Signup.css
+
+.video-transcript-toggle {
+  display: flex;
+  background-color: #f2f2f2;
+  box-shadow: 0 2px 5px rgba(119, 115, 115, 0.403);
+  width: 100%;
+  max-width: 580px;
+  height: 50px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  width: 50%;
+  border: none;
+  background-color: #4584c7;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-align: center;
+}
+
+.tab-btn.active {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.tab-btn:hover {
+  background-color:#8bc3fc ;
+}
+
+.signup-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  background-color: #f3f4f6;
+  padding: 20px;
+  text-align: center;
+}
+
+.signup-card {
+  background-color: #ffffff;
+  padding: 2.5rem;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 100%;
+  margin: -10px auto 0 auto;
+  justify-content: center;
+}
+
+.signup-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #1a237e;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.signup-input {
+  width: 90%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.signup-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+.signup-button {
+  width: 100%;
+  padding: 0.75rem 1.2rem;
+  background-color: #3b82f6;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.signup-button:hover {
+  background-color: #2563eb;
+}
+
+.signup-error {
+  color: #dc2626;
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.signup-footer {
+  font-size: 0.9rem;
+  color: #4b5563;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.signup-link {
+  background: none;
+  border: none;
+  color: #3b82f6;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 500;
+} */
+
+
+
+/* Signup.css */
+/* Signup.css */
+
+.video-transcript-toggle {
+  display: flex;
+  background-color: #f2f2f2;
+  box-shadow: 0 2px 5px rgba(119, 115, 115, 0.403);
+  width: 100%;
+  max-width: 580px;
+  height: 50px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  width: 50%;
+  border: none;
+  background-color: #4584c7; /* This seems to be the inactive color in the image, active is brighter blue */
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-align: center;
+  /* Added color for inactive state to match image better, assuming #4584c7 is the intended blue */
+  color: white; /* Or a darker color if #4584c7 is light gray. Image shows white text on blue bg. */
+}
+
+/* Based on image, "User Mode" is active, "Admin Mode" is inactive */
+/* Active tab color is a brighter blue, inactive is a duller gray/blue or just gray */
+/* The screenshot shows "User Mode" (active) is a medium blue, and "Admin Mode" (inactive) is gray. */
+/* Let's adjust tab-btn for inactive and tab-btn.active for active state based on image */
+
+.tab-btn { /* Default/Inactive state */
+  width: 50%;
+  border: none;
+  background-color: #c5c9d1; /* A gray color for inactive tab, similar to image */
+  color: #333; /* Darker text for inactive tab */
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-align: center;
+  padding: 10px; /* Ensure text is vertically centered if needed */
+  display: flex; /* For vertical centering of text */
+  align-items: center; /* For vertical centering of text */
+  justify-content: center; /* For horizontal centering of text */
+}
+
+.tab-btn.active { /* Active state */
+  background-color: #5c6bc0; /* A blue matching the active "User Mode" tab in image */
+  color: white;
+}
+
+.tab-btn:not(.active):hover { /* Hover for inactive tab */
+  background-color: #b0b4bb;
+}
+
+.tab-btn.active:hover { /* Hover for active tab (optional, could be same as active) */
+  background-color: #4d5aa1; /* Darker shade of active blue on hover */
+}
+
+
+.signup-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  background-color: #f3f4f6;
+  padding: 20px;
+  text-align: center;
+  min-height: 100%;
+  box-sizing: border-box; /* Add this line */
+}
+
+.signup-card {
+  background-color: #ffffff;
+  padding: 2.5rem;
+  border-radius: 0 0 12px 12px; /* Note: top-left and top-right are not rounded, matching toggle's bottom */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 100%;
+  margin: -10px auto 0 auto; /* Negative top margin pulls it closer to the toggle */
+  justify-content: center;
+}
+
+.signup-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #1a237e; /* Dark blue, matching image */
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.signup-input {
+  width: 90%; /* Consider width: 100% and box-sizing: border-box for inputs if padding is inside */
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.signup-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+.signup-button {
+  width: 100%; /* Matches the width of the card content area for the button */
+  padding: 0.75rem 1.2rem;
+  background-color: #3b82f6; /* Bright blue, matching image */
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.signup-button:hover {
+  background-color: #2563eb;
+}
+
+.signup-error {
+  color: #dc2626;
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.signup-footer {
+  font-size: 0.9rem;
+  color: #4b5563;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.signup-link {
+  background: none;
+  border: none;
+  color: #3b82f6;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 500;
+}

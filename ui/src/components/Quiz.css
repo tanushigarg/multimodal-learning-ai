@@ -1,0 +1,448 @@
+/* Quiz.css */
+.quiz-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 15px; /* Add some padding for smaller screens */
+  box-sizing: border-box;
+}
+
+.quiz-container {
+  max-width: 800px;
+  width: 100%; /* Changed from 90% to be more responsive within padding */
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(to bottom right, #ffffff, #f1f8e9);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  font-family: "Segoe UI", sans-serif;
+  padding: 2rem;
+  display: flex; /* Added for better internal layout control */
+  flex-direction: column; /* Stack header, form, footer */
+  position: relative; /* For absolute positioning of the close button */
+}
+
+.quiz-container h2 {
+  text-align: center;
+  font-size: 1.8rem; /* Slightly adjusted */
+  color: #2e7d32;
+  margin-bottom: 1.5rem;
+  margin-top: 0; /* Remove default top margin if any */
+  padding-right: 40px; /* Space for the close button */
+}
+
+.quiz-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex-grow: 1; /* Allow form to take available vertical space */
+  overflow-y: auto; /* Make the form content scrollable */
+  padding-right: 5px; /* Small padding if scrollbar appears */
+  margin-bottom: 1rem; /* Space before button container */
+}
+
+.question-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.question-block {
+  background-color: #ffffff;
+  padding: 1.25rem; /* Slightly adjusted */
+  border: 1px solid #cfd8dc;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  margin-bottom: 1rem;
+}
+
+.question-block:hover {
+  transform: translateY(-2px); /* Subtle lift */
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.question-label {
+  display: block;
+  font-size: 1.15rem; /* Adjusted */
+  font-weight: 600;
+  color: #0d47a1;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.option-list {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.option-list li {
+  display: flex;
+  align-items: center;
+}
+
+.option-list input[type="radio"],
+.option-list input[type="checkbox"] {
+  margin-right: 0.75rem;
+  accent-color: #3b82f6; /* Using accent-color is good for modern browsers */
+  transform: scale(1.15); /* Slightly larger */
+  flex-shrink: 0; /* Prevent input from shrinking */
+}
+
+.quiz-container label { /* General label styling, includes option labels */
+  font-size: 1rem;
+  color: #37474f;
+  cursor: pointer;
+  display: flex; /* For aligning custom styled radios/checkboxes if you add them */
+  align-items: center;
+}
+
+.option-list li label span.option-text { /* If you wrap option text in a span */
+  flex-grow: 1;
+}
+
+.form-error {
+  color: #d32f2f;
+  font-size: 0.95rem; /* Slightly adjusted */
+  font-weight: 500;
+  text-align: center;
+  padding: 0.5rem;
+  background-color: rgba(211, 47, 47, 0.1);
+  border-radius: 6px;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center; /* Center the submit button */
+  margin-top: auto; /* Push to bottom if quiz-form is flex-grow */
+  padding-top: 1rem; /* Space above buttons */
+  border-top: 1px solid #e0e0e0; /* Separator line */
+  gap: 1rem;
+}
+
+.submit-button {
+  padding: 0.75rem 2rem; /* Increased horizontal padding since it's now the only button */
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+  min-width: 140px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #4caf50;
+  color: #ffffff;
+}
+
+.submit-button:hover {
+  background-color: #45a049; /* Darker shade */
+  transform: translateY(-1px);
+}
+
+.submit-button:disabled {
+  background-color: #a5d6a7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Close button styled as X in top right corner */
+.back-button-quiz {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 35px;
+  height: 35px;
+  background: transparent;
+  border: 2px solid #999;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: #666;
+  transition: all 0.2s ease;
+  z-index: 10;
+  padding: 0;
+  text-indent: -9999px; /* Hide the button text */
+  overflow: hidden;
+}
+
+.back-button-quiz:hover {
+  background-color: #f44336;
+  border-color: #f44336;
+  color: white;
+  transform: scale(1.1);
+}
+
+.back-button-quiz::before {
+  content: "×";
+  line-height: 1;
+  text-indent: 0; /* Reset text-indent for pseudo-element */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Confirmation modal */
+.confirmation-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  z-index: 1200;
+  width: 90%;
+  max-width: 400px; /* Keep max-width for modals */
+  text-align: center;
+}
+
+.confirmation-modal h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.confirmation-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.confirm-yes,
+.confirm-no {
+  padding: 0.7rem 1.4rem; /* Adjusted padding */
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.confirm-yes {
+  background-color: #ef5350;
+  color: white;
+}
+
+.confirm-yes:hover{
+  background-color: #e53935;
+}
+
+.confirm-no {
+  background-color: #64b5f6; /* Lighter blue */
+  color: white;
+}
+
+.confirm-no:hover{
+  background-color: #42a5f5;
+}
+
+.quiz-results-container { /* Class added in JS for quiz results */
+  /* inherits .quiz-container styles, add overrides if needed */
+  padding-top: 45px; /* Extra padding if close button overlaps title */
+}
+
+.quiz-results {
+  text-align: center;
+}
+
+.quiz-results h2 {
+  margin-bottom: 0.5rem;
+}
+
+.score-display {
+  font-size: 1.5rem;
+  margin: 1rem 0;
+  padding: 1rem;
+  background-color: #e8f5e9;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #2e7d32; /* Ensure text color contrasts well */
+}
+
+.retry-display {
+  font-size: 0.9rem;
+  color: #777;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.results-question {
+  text-align: left;
+  margin-bottom: 1.5rem;
+  padding: 1rem; /* Adjusted padding */
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.results-question:last-child {
+  border-bottom: none;
+}
+
+.results-question h4 {
+  margin-top: 0; /* Removed default margin */
+  margin-bottom: 0.75rem; /* Adjusted */
+  color: #1e88e5; /* Blue for question in results */
+  font-size: 1.1rem;
+}
+
+.option-list.results-options { /* Specific to results */
+  gap: 0.5rem; /* Tighter spacing for result options */
+}
+
+.option-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Pushes icon to the right */
+  padding: 0.6rem 0.8rem; /* Adjusted padding */
+  margin: 0.3rem 0;
+  border-radius: 6px; /* Softer radius */
+  font-size: 0.95rem;
+  border: 1px solid transparent; /* Base border */
+}
+
+/* Updated color coding for selected options based on question correctness */
+.option-selected-correct {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+  border-color: #4caf50;
+  font-weight: 500;
+}
+
+.option-selected-incorrect {
+  background-color: #ffebee;
+  color: #c62828;
+  border-color: #f44336;
+  font-weight: 500;
+}
+
+/* Keep these for backward compatibility if needed */
+.option-correct {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+  border-color: #a5d6a7;
+}
+
+.option-incorrect {
+  background-color: #ffebee;
+  color: #c62828;
+  border-color: #ef9a9a;
+}
+
+.option-neutral { /* User didn't pick this, and it wasn't correct */
+  color: #555;
+  background-color: #f5f5f5;
+  border-color: #e0e0e0;
+}
+
+.feedback-icon {
+  font-weight: bold;
+  margin-left: 8px;
+  font-size: 1.1em;
+}
+
+.correct-icon { color: #1b5e20; } /* Darker green */
+.incorrect-icon { color: #c62828; } /* Darker red */
+
+.exit-button {
+  background-color: #3f51b5;
+  color: white;
+  padding: 0.8rem 1.8rem; /* Adjusted */
+  border: none;
+  border-radius: 10px;
+  font-size: 1.05rem; /* Adjusted */
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 1.5rem; /* Adjusted */
+  transition: background-color 0.2s ease;
+}
+
+.exit-button:hover {
+  background-color: #303f9f;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 1100; /* Ensure it's below confirmation modal but above quiz */
+}
+
+.answer-check {
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.correct-indicator { 
+  color: #28a745; 
+}
+
+.incorrect-indicator { 
+  color: #dc3545; 
+}
+
+/* New styles for displaying correct answers */
+.correct-answers-display {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border-left: 3px solid #28a745;
+}
+
+.correct-answers-display strong {
+  color: #28a745;
+  font-size: 0.9rem;
+}
+
+.correct-answers-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0 0;
+}
+
+.correct-answers-list li {
+  color: #28a745;
+  font-weight: 500;
+  padding: 2px 0;
+  font-size: 0.9rem;
+}
+
+.correct-answers-list li::before {
+  content: "• ";
+  color: #28a745;
+  font-weight: bold;
+}
+
+.correct-answer-text {
+  color: #28a745;
+  font-weight: 500;
+  font-size: 0.9rem;
+}

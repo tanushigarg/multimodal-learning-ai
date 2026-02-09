@@ -1,0 +1,374 @@
+/* html, body {
+  height: 100%;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100%;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 150vh;
+  overflow: hidden;
+}
+
+.app-header {
+  height: 60px;
+  background-color: #1b1f3b;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto; 
+  }
+}
+
+.top-bar {
+  background-color: #1b1f3b;
+  color: white;
+  padding: 16px 24px;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.main-content { 
+  display: flex;
+  flex: 1;
+  overflow: hidden; 
+}
+
+.sidebar {
+  width: 220px;
+  background-color: #2f354a;
+  color: white;
+  padding: 20px;
+  transition: width 0.3s ease;
+  overflow-y: auto;
+}
+
+.sidebar.collapsed {
+  width: 50px;
+  padding: 20px 10px;
+}
+
+.sidebar button {
+  background: none;
+  color: white;
+  font-size: 22px;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 10px;
+}
+
+.sidebar li {
+  padding: 10px;
+  margin: 6px 0;
+  cursor: pointer;
+  background-color: #3b4257;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.sidebar li:hover {
+  background-color: #4b5a77;
+}
+
+.viewer-chat-container {
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  height: calc(100vh - 60px);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.video-transcript {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #ddd;
+  padding: 10px;
+  background-color: white;
+  overflow-x: auto; 
+}
+
+.tab-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tab-bar button {
+  padding: 10px 16px;
+  background-color: #e5e9f0;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.tab-bar button:hover {
+  background-color: #cfd9ea;
+}
+
+.video-frame video {
+  width: 80%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.transcript-box {
+  background-color: #f9f9f9;
+  padding: 12px;
+  border-radius: 10px;
+  flex: 1; 
+  font-family: monospace;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.05);
+  display: flex; 
+  height: 80%;
+}
+
+.transcript-textarea {
+  width: 100%;
+  height: 100%;
+  padding: 0; 
+  border: none; 
+  background-color: transparent; 
+  resize: none;
+  font-family: inherit; 
+  color: inherit; 
+  white-space: pre-wrap;
+  word-wrap: break-word; 
+  overflow-y: auto; 
+  overflow-x: auto;
+  box-sizing: border-box; 
+  line-height: 1.4; 
+  outline: none; 
+}
+
+.chat-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-x: hidden;
+  padding: 10px;
+  box-sizing: border-box;
+} */
+
+
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100%;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: auto;
+}
+
+.app-header {
+  height: 60px;
+  background-color: #1b1f3b;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: hidden; 
+  }
+}
+
+.top-bar {
+  background-color: #1b1f3b;
+  color: white;
+  padding: 16px 24px;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.main-content { 
+  display: flex;
+  flex: 1;
+  overflow: hidden; 
+}
+
+.sidebar {
+  width: 220px;
+  background-color: #2f354a;
+  color: white;
+  padding: 20px;
+  transition: width 0.3s ease;
+  overflow-y: auto;
+}
+
+.sidebar.collapsed {
+  width: 50px;
+  padding: 20px 10px;
+}
+
+.sidebar button {
+  background: none;
+  color: white;
+  font-size: 22px;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 10px;
+}
+
+.sidebar li {
+  padding: 10px;
+  margin: 6px 0;
+  cursor: pointer;
+  background-color: #3b4257;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.sidebar li:hover {
+  background-color: #4b5a77;
+}
+
+.viewer-chat-container {
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  height: calc(100vh - 60px);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.video-transcript {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #ddd;
+  padding: 10px;
+  background-color: white;
+  overflow-x: auto; 
+}
+
+.tab-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tab-bar button {
+  padding: 10px 16px;
+  background-color: #e5e9f0;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.tab-bar button:hover {
+  background-color: #cfd9ea;
+}
+
+.video-frame video {
+  width: 80%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.transcript-box {
+  background-color: #f9f9f9;
+  padding: 12px;
+  border-radius: 10px;
+  flex: 1; 
+  font-family: monospace;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.05);
+  display: flex; 
+  height: 80%;
+}
+
+.transcript-textarea {
+  width: 100%;
+  height: 100%;
+  padding: 0; 
+  border: none; 
+  background-color: transparent; 
+  resize: none;
+  font-family: inherit; 
+  color: inherit; 
+  white-space: pre-wrap;
+  word-wrap: break-word; 
+  overflow-y: auto; 
+  overflow-x: auto;
+  box-sizing: border-box; 
+  line-height: 1.4; 
+  outline: none; 
+}
+
+.chat-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-x: hidden;
+  padding: 10px;
+  box-sizing: border-box;
+}

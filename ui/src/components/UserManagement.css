@@ -1,0 +1,212 @@
+/* UserManagement.css */
+
+.user-management-container .um-profile-quiz-row {
+  position: static;
+}
+.user-management-container .um-profile-quiz-row > .MuiGrid-item {
+  position: static !important; top: auto !important; left: auto !important;
+  right: auto !important; bottom: auto !important; z-index: auto !important;
+  margin-top: 0 !important; margin-bottom: 0 !important;
+  padding: 0 !important;
+}
+.user-management-container .um-profile-quiz-row .um-content-paper { 
+  width: 100%; box-sizing: border-box; position: relative; z-index: 1;
+  height: auto; margin: 0; padding: 16px;
+  border-radius: 10px; border: 1px solid #d0d0d0; overflow: hidden;
+  background-color: #ffffff;
+}
+.user-management-container.um-container {
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+.user-management-container.um-error-container {
+    margin-top: 32px;
+}
+
+.user-management-container .um-dashboard-title {
+  text-align: center; font-weight: bold; color: #1976d2;
+  margin-bottom: 32px !important; font-size: 2rem;
+  position: relative; padding-bottom: 15px;
+}
+.user-management-container .um-dashboard-title:after {
+  content: ''; position: absolute; bottom: 0; left: 50%;
+  transform: translateX(-50%); width: 100px; height: 5px;
+  background: linear-gradient(90deg, #7e57c2 0%, #007bff 100%);
+  border-radius: 3px;
+}
+
+.user-management-container .um-accordion {
+  margin-bottom: 20px; border: 1px solid #e0e0e0; border-radius: 12px !important;
+  overflow: hidden; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+}
+.user-management-container .um-accordion:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); border-color: #c0c0c0;
+}
+.user-management-container .um-accordion:before { display: none; }
+
+.user-management-container .MuiAccordionSummary-root {
+  padding: 20px 24px !important; background-color: #ffffff; font-weight: 600;
+  font-size: 1.15rem; color: #2c3e50; min-height: 70px !important;
+}
+.user-management-container .MuiAccordionSummary-root.Mui-expanded {
+  background: linear-gradient(to right, #f3e5f5, #e3f2fd) !important;
+  color: #5e35b1 !important;
+}
+.user-management-container .MuiAccordionSummary-root .MuiSvgIcon-root { color: #5e35b1; }
+.user-management-container .um-accordion-user-name { font-weight: 500; }
+
+.user-management-container .um-accordion-details {
+  background-color: #f5f7fa; padding: 24px; border-top: 1px solid #e0e0e0;
+  overflow-y: auto; 
+}
+
+.user-management-container .um-learning-progress-paper {
+  margin-top: 32px;
+  margin-bottom: 32px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px; 
+  border-radius: 10px;
+  border: 1px solid #d0d0d0;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.user-management-container .um-learning-progress-grid {
+  width: 100%; 
+}
+
+.user-management-container .um-lp-grid-item {
+  display: flex;
+  flex-direction: column; 
+}
+
+.user-management-container .um-lp-card {
+  padding: 12px; 
+  flex-grow: 1; 
+  display: flex;
+  flex-direction: column; 
+  border-radius: 8px;
+  border: 1px solid #ccc; 
+  min-height: 150px;
+  box-sizing: border-box;
+}
+
+.user-management-container .um-lp-card:has(.um-metric-header-title:contains('Evaluation Pending')) { background-color: #fff8e1; border-left: 5px solid #ffa000; }
+.user-management-container .um-lp-card:has(.um-metric-header-title:contains('Evaluation Pending')) .um-metric-header-title,
+.user-management-container .um-lp-card:has(.um-metric-header-title:contains('Evaluation Pending')) .MuiSvgIcon-root { color: #b85d00; }
+
+.user-management-container .um-lp-card:has(.um-metric-header-title:contains('All Suggested Content')) { background-color: #e3f2fd; border-left: 5px solid #0277bd; }
+.user-management-container .um-lp-card:has(.um-metric-header-title:contains('All Suggested Content')) .um-metric-header-title,
+.user-management-container .um-lp-card:has(.um-metric-header-title:contains('All Suggested Content')) .MuiSvgIcon-root { color: #01579b; }
+
+.user-management-container .um-lp-card:has(.um-metric-header-title:contains('Low Scoring Content')) { background-color: #ffebee; border-left: 5px solid #c62828; }
+.user-management-container .um-lp-card:has(.um-metric-header-title:contains('Low Scoring Content')) .um-metric-header-title,
+.user-management-container .um-lp-card:has(.um-metric-header-title:contains('Low Scoring Content')) .MuiSvgIcon-root { color: #b71c1c; }
+
+.user-management-container .um-lp-list {
+  max-height: 150px; 
+  overflow-y: auto;
+  flex-grow: 1; 
+}
+
+
+.user-management-container .um-recommendations-paper {
+  margin-top: 32px;
+  padding: 16px; 
+  border-radius: 10px;
+  border: 1px solid #d0d0d0;
+  overflow: hidden;
+  background-color: #ffffff; 
+}
+.user-management-container .um-recommendations-paper.user-management.recommendations-needed {
+  background-color: #fff3e0 !important; 
+  border: 1px solid #ffcc80 !important;
+  border-left: 5px solid #ffa000 !important;
+}
+.user-management-container .um-recommendations-paper.user-management.recommendations-needed .um-section-title { color: #e65100 !important; }
+
+.user-management-container .um-recommendations-paper.user-management.recommendations-ok {
+  background-color: #e8f5e9 !important;
+  border: 1px solid #a5d6a7 !important;
+  border-left: 5px solid #388e3c !important;
+}
+.user-management-container .um-recommendations-paper.user-management.recommendations-ok .um-section-title { color: #1b5e20 !important; }
+
+
+.user-management-container .um-section-title {
+  color: #102a43; font-weight: 600; font-size: 1.25rem;
+  padding-bottom: 12px; margin-bottom: 24px !important; 
+  border-bottom: 1px solid #cbd5e0; line-height: 1.4;
+}
+
+
+.user-management-container .um-table-label { font-weight: bold; }
+.user-management-container .um-quiz-table-container { max-height: 200px; }
+
+.user-management-container .um-text-success { color: #2e7d32; }
+.user-management-container .um-text-error   { color: #d32f2f; }
+.user-management-container .um-text-warning { color: #ed6c02; }
+.user-management-container .um-text-primary { color: #1976d2; }
+
+.user-management-container .um-metric-header-box { display: flex; align-items: center; margin-bottom: 8px; }
+.user-management-container .um-metric-header-title { margin-bottom: 0 !important; font-weight: 500; }
+.user-management-container .um-metric-header-icon-btn { margin-left: 4px; padding: 2px !important; }
+
+.um-loading-box { display: flex; justify-content: center; align-items: center; height: 80vh; }
+.um-loading-text { margin-left: 16px; }
+
+.user-management-container .MuiTableContainer-root { border: 1px solid #dde2e6; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); }
+.user-management-container .MuiTableCell-head {
+  font-weight: 700 !important; background-color: #eef2f5; color: #333;
+  border-bottom: 2px solid #c8d0d8; padding: 14px 16px; text-transform: uppercase;
+  font-size: 0.8rem; letter-spacing: 0.5px;
+}
+.user-management-container .MuiTableCell-body { padding: 12px 16px; vertical-align: middle; color: #555; }
+.user-management-container .MuiTableBody-root .MuiTableRow-root:hover { background-color: #f0f4ff !important; }
+
+.user-management-container .MuiChip-root {
+  font-weight: 500; padding: 8px 14px !important; border-radius: 16px !important;
+  font-size: 0.8rem !important; letter-spacing: 0.3px;
+}
+
+.user-management-container .MuiPaper-outlined .MuiListItem-root { padding: 8px 12px; border-bottom: 1px solid #e0e0e0; }
+.user-management-container .MuiPaper-outlined .MuiListItem-root:last-child { border-bottom: none; }
+.user-management-container .MuiPaper-outlined .MuiListItem-root:hover { background-color: rgba(0,0,0,0.03); }
+
+.user-management-container .MuiList-root[style*="overflow: auto"] {
+  scrollbar-width: thin; scrollbar-color: #b0bec5 #eceff1; border: 1px solid #cfd8dc;
+  border-radius: 4px; background-color: #fff;
+}
+.user-management-container .MuiList-root[style*="overflow: auto"]::-webkit-scrollbar { width: 8px; }
+.user-management-container .MuiList-root[style*="overflow: auto"]::-webkit-scrollbar-track { background: #eceff1; border-radius: 4px; }
+.user-management-container .MuiList-root[style*="overflow: auto"]::-webkit-scrollbar-thumb { background-color: #b0bec5; border-radius: 4px; }
+
+.user-management-container .error-message {
+  background-color: #fdecea; color: #c62828; padding: 18px; border-radius: 10px;
+  text-align: center; margin: 25px 0; border-left: 5px solid #d32f2f;
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.15); font-weight: 500; font-size: 1.05rem;
+}
+
+@media (max-width: 992px) {
+  .user-management-container .um-dashboard-title { font-size: 1.9rem; }
+}
+@media (max-width: 768px) {
+  .user-management-container .um-dashboard-title { font-size: 1.7rem; }
+  .user-management-container .MuiAccordionSummary-root { padding: 16px 18px !important; font-size: 1.05rem; }
+  .user-management-container .um-accordion-details { padding: 18px; }
+  .user-management-container .MuiTableCell-root { font-size: 0.85rem; padding: 10px 8px; }
+  .user-management-container .um-section-title { font-size: 1.1rem; }
+  .user-management-container .um-metric-header-title { font-size: 0.95rem; }
+  .user-management-container .MuiChip-root { padding: 6px 10px !important; font-size: 0.7rem !important; }
+}
+@media (max-width: 576px) {
+  .user-management-container .um-dashboard-title { font-size: 1.5rem; }
+  .user-management-container .MuiAccordionSummary-root { padding: 14px 16px !important; min-height: 60px !important; }
+  .user-management-container .MuiAccordionSummary-root .MuiGrid-item { word-break: break-word; }
+  .user-management-container .um-accordion-details { padding: 12px; }
+  .user-management-container .MuiTableCell-root { padding: 8px 6px; font-size: 0.75rem; }
+  .user-management-container .MuiListItem-root { padding: 8px 6px; }
+  .user-management-container .um-section-title { font-size: 1rem; }
+  .user-management-container .um-metric-header-title { font-size: 0.9rem; }
+}

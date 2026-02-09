@@ -1,0 +1,394 @@
+/* UserModule.css */
+
+.new-dashboard {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Section 1: Recommended Videos Preview */
+.section.recommended-preview {
+  height: 60%;
+  padding: 20px;
+  background-color:#b5b6b699;
+  overflow: hidden;
+}
+
+
+.horizontal-scroll {
+  display: flex;
+  overflow-x: auto;
+  padding: 10px 0;
+  position: relative;
+  height: calc(100% - 50px);
+}
+
+.scroll-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.right-arrow {
+  right: 10px;
+}
+
+/* Section 2: Start Learning */
+.section.start-learning {
+  height: 20%;
+  display: flex;
+  justify-content: left;
+  align-items: center; 
+  background-color:#b5b6b699;
+}
+
+.start-learning-button {
+  padding: 12px 30px;
+  background-color: #4a69bd;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-left: 20px;
+  height: 50%;
+
+}
+
+.start-learning-button:hover {
+  background-color: #1f3fa9;
+}
+
+/* Section 3: All Videos (60% height) */
+.section.all-videos {
+  height: 60%;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 10px 0;
+}
+
+/* Video Cards */
+.video-card {
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  background-color: white;
+  position: relative;
+  height: 180px;
+  margin-right: 15px;
+  min-width: 180px;
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.video-thumbnail {
+  height: 130px;
+  background-color: #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.play-icon {
+  font-size: 24px;
+  color: #4a69bd;
+  background: rgba(255, 255, 255, 0.8);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-title {
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: #e9ecef;
+}
+
+.progress {
+  height: 100%;
+  background-color: #4a69bd;
+}
+
+/* Video Player Overlay */
+.video-player-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-player-container {
+  width: 90%;
+  height: 90%;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-player-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #e1e4e8;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #6c757d;
+}
+
+.video-player-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.left-panel {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.right-panel {
+  flex: 1;
+  border-left: 1px solid #e1e4e8;
+  overflow-y: auto;
+}
+
+.video-transcript-toggle {
+  display: flex;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e1e4e8;
+  width: 50%;
+  background-color: #f9f9f9;
+  border-radius: 8px 8px 0 0;
+}
+
+.video-transcript-toggle button {
+  padding: 12px 24px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  font-weight: 500;
+  color: #ffffff; /* This color might be an issue if background is light like #f9f9f9 */
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  flex: 1;
+  text-align: center;
+  max-width: 150px;
+  background-color: #00000045; /* This gives a darkish background for white text */
+  width: 50%;
+  max-width: none; 
+  box-sizing: border-box;
+}
+
+.video-transcript-toggle button:hover {
+  color: #f2f2f2;
+  background-color: rgba(62, 110, 242, 0.273);
+}
+
+.video-transcript-toggle button.active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.video-transcript-toggle button.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #000104;
+  border-radius: 3px 3px 0 0;
+}
+
+.transcript-box{
+  height: 100%;
+  width: 90%;
+}
+
+/* Learning View */
+.learning-view {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: white;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+/* MODIFIED .learning-header */
+.learning-header {
+  display: flex; /* Retain flex for vertical alignment */
+  align-items: center; /* Vertically center items */
+  position: relative; /* For absolute positioning of the back button */
+  padding: 16px 24px;
+  background-color: #1b1f3b;
+  color: white;
+  /* font-weight: bold; /* h1 will handle its own font-weight */
+  /* text-align: center; /* Removed, h1 will handle its own centering */
+}
+
+/* MODIFIED .back-button specifically for .learning-header */
+/* The original generic .back-button style might need adjustment if it conflicts or is used elsewhere */
+.learning-header .back-button {
+  position: absolute;
+  left: 24px; /* Aligns with parent padding */
+  top: 50%;
+  transform: translateY(-50%);
+  
+  padding: 6px 10px; /* Smaller padding for a smaller button */
+  font-size: 14px;   /* Smaller font size */
+  line-height: 1.2;  /* Adjust for better vertical fit */
+  background-color: transparent;
+  border: 1px solid #fff; /* Add border to make it look like a button */
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  z-index: 1; /* Ensure it's above other content if needed */
+  white-space: nowrap; /* Prevent text wrapping */
+  /* margin-right: 15px; /* No longer needed due to absolute positioning */
+}
+.learning-header .back-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+
+/* MODIFIED .learning-header h1 */
+.learning-header h1 {
+  flex-grow: 1; /* Allows h1 to take up the available horizontal space */
+  text-align: center; /* Centers the text within the h1 element */
+  margin: 0; /* Remove default h1 margins */
+  font-weight: bold; /* Ensure heading is bold */
+  font-size: 1.5rem; /* Or your preferred heading size */
+}
+
+
+.learning-content {
+  padding: 20px;
+}
+
+.category-section {
+  margin-bottom: 30px;
+}
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.playlist-button {
+  padding: 8px 15px;
+  background-color: #4a69bd;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.video-scrollable-section {
+  display: flex;
+  overflow-x: auto;
+  padding: 10px 0;
+  margin-bottom: 15px;
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.loader-icon {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.generate-quiz-button{
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+  width: 200px;
+  height: 45px;
+  margin-top: 1.5rem; 
+  background-color: #4caf50;
+}
+
+.generate-quiz-button:hover{
+  background-color: #388e3c;
+}

@@ -1,0 +1,168 @@
+/* QuestionBank.css */
+
+/* Dialog Styling Enhancements */
+.qb-dialog .MuiDialogTitle-root {
+    background-color: #f5f5f5; /* Light grey background for title */
+    border-bottom: 1px solid #e0e0e0;
+    padding: 16px 24px;
+    font-weight: 500;
+}
+
+.qb-dialog .MuiDialogContent-root {
+    background-color: #fafafa; /* Slightly off-white for content area */
+    padding: 20px; /* Consistent padding */
+}
+
+.qb-dialog .MuiDialogActions-root {
+    background-color: #f5f5f5;
+    border-top: 1px solid #e0e0e0;
+    padding: 12px 24px;
+}
+
+/* Individual Question Display (when not editing) */
+.qb-question-item { /* Add this className to the Paper in QuestionBank.js map */
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    transition: box-shadow 0.2s ease-in-out;
+}
+
+.qb-question-item:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.qb-question-item-header { /* Add to the Box containing question text and action icons */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Align icons to top with text */
+    margin-bottom: 8px;
+}
+
+.qb-question-text { /* Add to the Typography for the question itself */
+    font-weight: 500; /* Bolder question text */
+    font-size: 1.05rem;
+    color: #333;
+    flex-grow: 1;
+    padding-right: 8px; /* Space before action icons */
+}
+
+.qb-question-actions .MuiIconButton-root { /* More specific targeting for action icons */
+    padding: 6px;
+}
+.qb-question-actions .MuiIconButton-root:hover {
+    background-color: rgba(0,0,0,0.04); /* Subtle hover for icons */
+}
+
+
+.qb-question-details { /* Wrapper for Type, Options, Answer */
+    margin-top: 8px;
+    padding-left: 8px; /* Indent details slightly */
+    border-left: 3px solid #1976d2; /* Accent border */
+}
+
+.qb-question-details .MuiTypography-caption { /* For "Type:" */
+    color: #555;
+    display: block;
+    margin-bottom: 4px;
+}
+.qb-question-details .MuiTypography-body2 { /* For Options list, Correct Answer text */
+    color: #444;
+    line-height: 1.6;
+}
+.qb-question-details .MuiTypography-body2 strong { /* For "Options:", "Correct Answer(s):" labels */
+    color: #222;
+    font-weight: 500;
+}
+
+.qb-options-list { /* Add to Box/ul for options */
+    list-style-type: disc;
+    padding-left: 20px; /* Standard list indent */
+    margin-top: 2px;
+    margin-bottom: 6px;
+}
+.qb-options-list li {
+    margin-bottom: 2px;
+}
+
+.qb-correct-answer { /* Add to Typography span holding the actual answer */
+    color: #2e7d32; /* MUI success.main green */
+    font-weight: bold;
+    background-color: #e8f5e9; /* Light green highlight */
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+
+/* Question Edit Form Styling */
+.qb-edit-form-paper { /* Add to the Paper component wrapping the edit form */
+    background-color: #fff;
+    border: 1px solid #1976d2; /* Primary color border */
+    padding: 20px;
+    margin-bottom: 24px;
+    border-radius: 8px;
+}
+
+.qb-edit-form-paper .MuiTypography-h6 { /* Title of edit form */
+    color: #1976d2; /* Primary color */
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+
+.qb-edit-form-paper .MuiTextField-root,
+.qb-edit-form-paper .MuiFormControl-root { /* Spacing for form fields */
+    margin-bottom: 16px;
+}
+
+.qb-edit-options-box { /* Add to Box wrapping option editing */
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 12px;
+    margin-top: 8px;
+    background-color: #fdfdfd;
+}
+.qb-edit-options-box .MuiTypography-subtitle2 {
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+.qb-edit-options-box .MuiButton-outlined { /* "Add Option" button */
+    margin-top: 8px;
+}
+
+.qb-edit-answer-box { /* Add to Box wrapping correct answer selection */
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 12px;
+    margin-top: 12px;
+    background-color: #fdfdfd;
+}
+.qb-edit-answer-box .MuiTypography-subtitle2 {
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+.qb-edit-answer-box .MuiFormControlLabel-label { /* Nicer spacing for radio/checkbox labels */
+    font-size: 0.95rem;
+}
+
+
+/* General Buttons in Dialog */
+.qb-dialog .MuiButton-containedPrimary { /* "Save Entire Question Bank" */
+    background-color: #1976d2; /* Ensure primary blue */
+}
+.qb-dialog .MuiButton-containedPrimary:hover {
+    background-color: #1565c0;
+}
+
+.qb-dialog .MuiButton-containedSecondary { /* "Add New Question to Bank" button */
+    background-color: #9c27b0; /* MUI secondary purple */
+}
+.qb-dialog .MuiButton-containedSecondary:hover {
+    background-color: #7b1fa2;
+}
+
+.qb-dialog .MuiButton-textInherit { /* "Cancel" button in actions */
+    color: #555;
+}

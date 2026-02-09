@@ -1,0 +1,42 @@
+# Python files (for API)
+api/__pycache__/
+api/*.py[cod]
+api/*.pyo
+api/*.pyd
+api/venv/
+api/*.egg-info/
+api/*.dist-info/
+
+# UI)
+ui/node_modules/
+ui/npm-debug.log
+
+# Logs and temporary files
+*.log
+*.bak
+*.swp
+
+# Python bytecode files
+*.py[cod]
+*.pyo
+*.pyd
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# API
+api/resources/videos/*.mp4
+api/resources/thumbnails/*.png
+api/resources/questionbank/*.json
+api/resources/subtitles/*.txt
+api/resources/
+
+# UI
+ui/.next/
+ui/.env
+ui/dist/
